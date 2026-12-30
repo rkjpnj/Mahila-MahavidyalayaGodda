@@ -1,47 +1,35 @@
 name: Build College Android App
 
-'on':
-workflow_dispatch:
-push:
-branches:
-- main
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
-build:
-runs-on: ubuntu-latest
+  build:
+    runs-on: ubuntu-latest
 
-steps:
-  - name: Checkout
-    uses: actions/checkout@v4
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  - name: Set up Java
-    uses: actions/setup-java@v4
-    with:
-      distribution: temurin
-      java-version: '17'
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
 
-  - name: Extract Android project
-    run: |
-      unzip -q MahilaMahavidyalayaGodda-Android-Project.zip -d project
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
 
-  - name: Find Gradle project
-    run: |
-      GRADLE_FILE=$(find project -type f -name gradlew | head -n 1)
-      if [ -z "$GRADLE_FILE" ]; then
-        echo "ERROR: gradlew not found"
-        exit 1
-      fi
-      echo "PROJECT_DIR=$(dirname "$GRADLE_FILE")" >> "$GITHUB_ENV"
+      - name: Build Android APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
-  - name: Build APK
-    run: |
-      cd "$PROJECT_DIR"
-      chmod +x gradlew
-      ./gradlew assembleDebug
-
-  - name: Upload APK
-    uses: actions/upload-artifact@v4
-    with:
-      name: College-App-APK
-      path: project/**/app/build/outputs/apk/debug/*.apk
-      if-no-files-found: error
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mahila-Mahavidyalaya-APK
+          path: app/build/outputs/apk/debug/*.apk
