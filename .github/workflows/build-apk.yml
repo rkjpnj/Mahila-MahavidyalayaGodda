@@ -2,7 +2,7 @@
 
 name: Build College Android App
 
-YAML
+
 on: [workflow_dispatch]
 
 jobs:
