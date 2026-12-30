@@ -2,8 +2,8 @@
 YAML
 name: Build College Android App
 
-"on":
-  workflow_dispatch:
+YAML
+on: [workflow_dispatch]
 
 jobs:
   build:
