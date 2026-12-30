@@ -1,8 +1,10 @@
+
+
 YAML
 
 name: Build College Android App
 
-on:
+'on':
   workflow_dispatch:
 
 jobs:
@@ -29,4 +31,3 @@ jobs:
         with:
           name: College-App-APK
           path: app/build/outputs/apk/debug/*.apk
-
