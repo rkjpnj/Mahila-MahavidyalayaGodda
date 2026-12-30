@@ -1,14 +1,12 @@
 
 
 name: Build College Android App
-
 'on':
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -19,23 +17,8 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Extract project
-        run: |
-          unzip -q MahilaMahavidyalayaGodda-Android-Project.zip -d project
-          find project -maxdepth 4 -type f | head -100
-
-      - name: Locate Gradle project
-        run: |
-          GRADLE_FILE=$(find project -type f -name gradlew | head -n 1)
-          if [ -z "$GRADLE_FILE" ]; then
-            echo "ERROR: gradlew not found"
-            exit 1
-          fi
-          echo "PROJECT_DIR=$(dirname "$GRADLE_FILE")" >> "$GITHUB_ENV"
-
       - name: Build APK
         run: |
-          cd "$PROJECT_DIR"
           chmod +x gradlew
           ./gradlew assembleDebug
 
@@ -43,5 +26,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: College-App-APK
-          path: project/**/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+          path: app/build/outputs/apk/debug/*.apk
